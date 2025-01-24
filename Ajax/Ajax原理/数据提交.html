@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button class="reg-btn">注册用户</button>
+  <script>
+    // 核心：设置请求头，请求体携带JSON字符串
+    document.querySelector('.reg-btn').addEventListener('click', () => {
+      const xhr = new XMLHttpRequest()
+      xhr.open('post', 'http://hmajax.itheima.net/api/register')
+      xhr.addEventListener('loadend', () => {
+        console.log(xhr.response)
+      })
+      // 设置请求头
+      xhr.setRequestHeader('Content-Type', 'application/json')
+      // 提交数据
+      const userobj = {
+        username: 'Rocket123456',
+        password: '123456'
+      }
+      xhr.send(JSON.stringify(userobj))
+    })
+  </script>
+</body>
+
+</html>

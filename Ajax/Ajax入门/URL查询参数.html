@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p></p>
+  <!-- 查询参数的定义：浏览器提供给服务器的额外信息，让服务器返回给浏览器想要的数据 -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    axios({
+      // 在资源路径后以特定格式加上额外参数
+      // url: 'http://hmajax.itheima.net/api/city?pname=贵州省',
+
+      // 也可以使用params选项，这样不容易写错
+      url: 'http://hmajax.itheima.net/api/city',
+      params: {
+        pname: '贵州省'
+      }
+    }).then(result => {
+      console.log(result)
+      document.querySelector('p').innerHTML = result.data.list.join('<br>')
+    })
+  </script>
+</body>
+
+</html>

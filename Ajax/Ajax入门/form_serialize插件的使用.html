@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13.form-serialize插件使用</title>
+</head>
+
+<body>
+  <form action="javascript:;" class="example-form">
+    <input type="text" name="uname">
+    <br>
+    <input type="text" name="pwd">
+    <br>
+    <input type="button" class="btn" value="提交">
+  </form>
+  <!-- 
+    目标：在点击提交时，使用form-serialize插件，快速收集表单元素值
+  -->
+  <script src="../form-serialize.js"></script>
+  <script>
+    document.querySelector('.btn').addEventListener('click', () => {
+      const form = document.querySelector('.example-form')
+      // 第一个参数是表单
+      // 第二个参数是配置对象：hash设置获取数据结构，为true时，返回对象，为false时，返回查询参数
+      // empty设置是否获取空值，一般是true
+      const data = serialize(form, { hash: true, empty: true })
+      console.log(data);
+    })
+  </script>
+</body>
+
+</html>
