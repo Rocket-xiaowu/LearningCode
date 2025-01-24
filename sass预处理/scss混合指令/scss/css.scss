@@ -1,0 +1,9 @@
+@mixin block($c: red) {
+  color: $c;
+}
+
+//可以指定参数，可以有默认值
+.container {
+  // @include block($c:yellow);
+  @include block(yellow);
+}

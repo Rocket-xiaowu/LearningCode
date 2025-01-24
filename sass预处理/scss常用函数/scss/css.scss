@@ -1,0 +1,47 @@
+// 颜色函数
+// 颜色变亮lighten()
+// 颜色变暗darken()
+// 降低透明度opacify()
+// 增加透明度transparentize()
+.p1 {
+  background-color: red;
+}
+
+.p2 {
+  background-color: lighten($color: red, $amount: 30%);
+}
+
+.p3 {
+  background-color: darken($color: red, $amount: 30%);
+}
+
+.p4 {
+  background-color: opacify($color: red, $amount: 0.3);
+}
+
+.p5 {
+  background-color: transparentize($color: red, $amount: 0.1);
+}
+
+//字符串函数
+// quote（）添加引号
+// unquote（）去掉引号
+// str-length（）计算字符串长度
+p {
+  &::after {
+    content: quote(这个可以添加引号);
+  }
+
+  background-color: unquote($string: "#fff");
+  z-index: str-length($string: "嘻嘻哈哈");
+}
+
+// 数值函数Math
+p {
+  z-index: abs($number: -15);
+  z-index: ceil($number: 5.8); //向上取整
+  z-index: max(5, 1, 4, 6, 9);
+  opacity: random(); //0~1
+}
+
+// 选择器函数，list函数，map函数自检函数...

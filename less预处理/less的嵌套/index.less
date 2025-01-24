@@ -1,0 +1,30 @@
+.outer {
+  width: 200px;
+  height: 200px;
+  background-color: red;
+
+  .inner {
+    width: 100px;
+    height: 100px;
+    background-color: green;
+    //使用&符可以往上跳一级
+  }
+
+  //伪类和伪元素选择器要必须加&符，不然编译会加上空格
+  &:hover {
+    background-color: skyblue;
+  }
+}
+
+//媒体查询
+.inner {
+  @media screen {
+    @media (min-width:768px) {
+      width: 300px;
+    }
+  }
+
+  @media print {
+    background-color: black;
+  }
+}

@@ -1,0 +1,19 @@
+@charset "UTF-8";
+.a3, .a2, .a1 {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px #000 solid;
+}
+
+.a1 {
+  content: "情况一";
+}
+
+.a2 {
+  content: "情况二";
+}
+
+.a3 {
+  content: "情况三";
+}/*# sourceMappingURL=css.css.map */

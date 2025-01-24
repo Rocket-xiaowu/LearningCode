@@ -1,0 +1,104 @@
+// / if语句 
+%triangle {
+  width: 0;
+  height: 0;
+  display: inline-block;
+}
+
+@mixin triangle($direction: top, $size: 30px, $border-color: black) {
+
+  border-width: $size;
+  border-#{$direction}-width: 0;
+
+  @if($direction==top) {
+    border-color: transparent transparent $border-color transparent;
+    border-style: solid;
+  }
+
+  @else if($direction==right) {
+    border-color: transparent transparent transparent $border-color;
+    border-style: solid;
+  }
+
+  @else if($direction==bottom) {
+    border-color: $border-color transparent transparent transparent;
+    border-style: solid;
+  }
+
+  @else if($direction==left) {
+    border-color: transparent $border-color transparent transparent;
+    border-style: solid;
+  }
+}
+
+.p0 {
+  @extend %triangle;
+  @include triangle();
+}
+
+.p1 {
+  @extend %triangle;
+  @include triangle(bottom);
+}
+
+.p2 {
+  @extend %triangle;
+  @include triangle(right);
+}
+
+.p3 {
+  @extend %triangle;
+  @include triangle(left);
+}
+
+
+// for语句
+// to 不包含
+// through 包含
+@for $i from 1 to 4 {
+  .p#{$i} {
+    width: 10px*$i;
+    height: 30px;
+    background-color: red;
+  }
+}
+
+@for $i from 1 through 3 {
+  .p#{$i} {
+    width: 10px*$i;
+    height: 30px;
+    background-color: red;
+  }
+}
+
+
+// each指令
+// 用于遍历数组
+p {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  margin: 0;
+}
+
+$color-list: red green blue purple skyblue;
+
+@each $color in $color-list {
+  $index: index($color-list, $color);
+
+  .p#{$index - 1} {
+    background-color: $color;
+  }
+}
+
+
+// while语句
+$column: 12;
+
+@while $column>0 {
+  .col-sm-#{$column} {
+    width: $column/12*100%;
+  }
+
+  $column: $column-1;
+}

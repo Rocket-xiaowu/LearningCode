@@ -1,0 +1,44 @@
+/*1.无参数方法*/
+.wrap1 {
+  background-color: yellow;
+  box-shadow: 0 1px 2px #000;
+}
+.wrap2 {
+  border: 1px solid #ccc;
+  box-shadow: 10px 50px 30px #ccc;
+}
+#main {
+  border-color: transparent transparent #000 transparent;
+  width: 0;
+  border-style: solid;
+  border-width: 50px;
+}
+#main {
+  background-color: red;
+  width: 200px;
+  width: 300px;
+}
+#main {
+  border: solid #999 200px;
+}
+#main {
+  box-shadow: 1px 2px 3px #000;
+}
+.column-1 {
+  width: 25%;
+}
+.column-2 {
+  width: 50%;
+}
+.column-3 {
+  width: 75%;
+}
+.column-4 {
+  width: 100%;
+}
+#main {
+  box-shadow: inset 0 0 10px #555, 0 0 20px black;
+}
+#main {
+  transform: scale(2) rotate(15deg);
+}

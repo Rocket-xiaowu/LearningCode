@@ -1,0 +1,39 @@
+// // 带条件的混合
+// .mixin(@a) when(lightness(@a)>=50%) {
+//   background: black;
+// }
+
+// .mixin(@a) when(lightness(@a)<50%) {
+//   background: white;
+// }
+
+// .mixin(@a) {
+//   color: @a;
+// }
+
+// .class1 {
+//   .mixin(#ddd);
+// }
+
+// .class2 {
+//   .mixin(#555);
+// }
+
+// 类型检测函数
+.mixin(@a: #fff, @b: 0) when(isNumber(@b)) {
+  color: @a;
+  font-size: @b;
+}
+
+.mixin(@a, @b: black) when(isolor(@b)) {
+  font-size: @a;
+  color: @b;
+}
+
+.class2 {
+  .mixin(#555);
+}
+
+// 单位检测函数
+// isem() 是否em单位
+// ispixel() 是否像素单位

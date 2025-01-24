@@ -1,0 +1,139 @@
+// 方法：将相同的代码使用方法包装起来
+/*1.无参数方法*/
+// 使用.或者#作为前缀，小括号可以不用写，一般写上用来区分选择器还是方法
+.card() {
+  background-color: yellow;
+  box-shadow: 0 1px 2px #000;
+}
+
+.wrap1 {
+  .card();
+}
+
+// 默认参数方法
+.border(@a: 10px, @b: 50px, @c: 30px, @color: #ccc) {
+  border: 1px solid @color;
+  // arguments指代全部参数
+  box-shadow: @arguments;
+}
+
+.wrap2 {
+  .border();
+}
+
+// 方法的匹配模式
+// 匹配三角形
+.triangle(top, @width: 5px, @color: #ccc) {
+  border-color: transparent transparent @color transparent;
+}
+
+.triangle(right, @width: 5px, @color: #ccc) {
+  border-color: transparent @color transparent transparent;
+}
+
+.triangle(bottom, @width: 5px, @color: #ccc) {
+  border-color: @color transparent transparent transparent;
+}
+
+.triangle(left, @width: 5px, @color: #ccc) {
+  border-color: transparent transparent transparent @color;
+}
+
+.triangle(@_, @width: 5px, @color: #ccc) {
+  width: 0;
+  border-style: solid;
+  border-width: @width;
+}
+
+#main {
+  .triangle(top, 50px, #000)
+}
+
+// 方法的命名空间
+#card() {
+  background-color: red;
+
+  .a(@a: 200px) {
+    width: @a;
+
+    .b(@b: 300px) {
+      width: @b;
+    }
+  }
+}
+
+#main {
+  #card();
+  // 要使用card内部的方法，要先找到card
+  // 父级方法不用加括号
+  #card>.a();
+  #card>.a>.b();
+}
+
+// 方法的条件筛选
+#card() {
+
+  // when 相当于&&
+  .border(@width, @color, @style) when(@width>100px) and(@color=#999) {
+    border: @style @color @width;
+  }
+
+  // whennot 相当于!
+  .background(@color) when not (@color>=#222) {
+    background: @color;
+  }
+
+  // , 逗号分隔符方法，相当于|| 
+  .font(@size: 20px) when (@size>50px),
+  (@size<100px) {
+    font-size: @size;
+  }
+}
+
+#main {
+  #card>.border(200px, #999, solid)
+}
+
+// 数量不定的参数
+.boxshadow(...) {
+  box-shadow: @arguments;
+}
+
+#main {
+  .boxshadow(1px, 2px, 3px, #000);
+}
+
+// 方法使用!important
+// 用来增加优先级
+
+// 循环方法 利用递归实现
+.generate-columns(4);
+
+.generate-columns(@n, @i: 1) when(@i<=@n) {
+  .column-@{i} {
+    width: (@i/@n*100%);
+  }
+
+  .generate-columns(@n, @i+1)
+}
+
+// 属性拼接方法
+// + 会被编译为 ,
+// +_会被编译为空格
+.boxshadow1() {
+  box-shadow+: inset 0 0 10px #555;
+}
+
+#main {
+  .boxshadow1();
+  box-shadow+: 0 0 20px black;
+}
+
+.animation() {
+  transform+_: scale(2);
+}
+
+#main {
+  .animation();
+  transform+_: rotate(15deg);
+}

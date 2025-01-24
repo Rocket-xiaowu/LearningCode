@@ -1,0 +1,29 @@
+$a: red;
+
+// 等号操作符，所有数据类型均可操作
+.container {
+  @if $a==red {
+    background-color: red;
+  }
+
+  @else {
+    background-color: blue;
+  }
+}
+
+// 关系（比较）运算符，>,<,>=,<=
+// 只能是数字才能比较
+
+// 逻辑运算符and  or  not，即并或非
+
+// 数字操作符 + - * / %
+
+// 插值语句
+// 选择器，属性名，属性值，注释...
+$class-name: danger;
+$attr: color;
+$c: red;
+
+a.#{$class-name} {
+  border-#{$attr}: $c;
+}

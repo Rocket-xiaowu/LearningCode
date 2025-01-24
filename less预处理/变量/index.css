@@ -1,0 +1,30 @@
+/*这种注释编译后会出现在css文件中*/
+.box1 {
+  color: #999;
+  background-color: skyblue;
+  width: 200px;
+  height: 200px;
+}
+#box1 {
+  color: blue;
+  width: 50%;
+}
+.box1 {
+  color: red;
+  width: 50%;
+}
+#box1 {
+  color: green;
+  width: 50%;
+}
+.box1 {
+  border: 1px #000 solid;
+}
+.box1 {
+  background-color: red;
+}
+.box1 {
+  width: 180px;
+  height: 400px;
+  margin: 400px;
+}

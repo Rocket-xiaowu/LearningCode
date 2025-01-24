@@ -1,0 +1,17 @@
+.animation,
+#main,
+#wrap {
+  transition: all 0.3s ease-in;
+}
+.animation .hide,
+#con {
+  transform: scale(0);
+}
+#main,
+#wrap {
+  width: 200px;
+}
+#main:after,
+#wrap:after {
+  content: 'This is good';
+}

@@ -1,0 +1,66 @@
+//注释
+//这种注释，编译后不会出现在css文件上
+/*这种注释编译后会出现在css文件中*/
+
+//变量的声明和使用
+@color: #999;
+@bgcolor: skyblue;
+@fs: 200px;
+
+.box1 {
+  color: @color;
+  background-color: @bgcolor;
+  width: @fs;
+  height: @fs;
+}
+
+//选择器变量
+@MySelector: #box1;
+@box1: box1;
+
+//变量必须使用大括号包裹
+@{MySelector} {
+  color: blue;
+  width: 50%;
+}
+
+.@{box1} {
+  color: red;
+  width: 50%;
+}
+
+#@{box1} {
+  color: green;
+  width: 50%;
+}
+
+//属性变量
+@borderStyle: border;
+@solid: solid;
+
+.@{box1} {
+  @{borderStyle}: 1px #000 @solid;
+}
+
+// url变量
+// 所有使用./img的地方都可以使用@images
+@images: "./img";
+
+//声明变量
+@background: {
+  background-color: red;
+}
+
+.box1 {
+  @background();
+}
+
+//变量运算
+.box1 {
+  width: @fs - 20;
+  height: @fs*2;
+  margin: (@fs/0.5);
+}
+
+//变量的作用域
+//就近原则

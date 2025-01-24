@@ -1,0 +1,8 @@
+/* @forward用于转发scss文件，方便建立scss库。
+因为我们一般会将所有的scss文件在一个index.scss文件中使用@forward加载
+最后直接引入index.scss文件即可 */
+@use "../user/index";
+
+.container {
+  font-size: index.$com-font-size;
+}

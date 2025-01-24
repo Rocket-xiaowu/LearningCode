@@ -1,0 +1,16 @@
+@use '../user/common' as c1;
+// 可以将别名命名为 * 这样可以取消别名，后面可以直接使用变量，但是不好管理。
+@use '../user/common' as c2;
+@use '../user/about';
+// @use只能引入一次，且命名空间不能重名
+// 通过更改命名空间的名字，可以多次引入，但是不会重复生成代码
+// 而@import可以多次引入，且会多次生成
+
+body {
+  font-size: c1.$font-size;
+  width: c2.f1(3, 12);
+  @include c1.bgColor(#f00);
+}
+
+// @use的好处：@use是模块化的，import引入的变量，后面会覆盖前面，而@use的模块化避免了该问题
+// 只是@use要使用引入地方变量或者方法，需要在前面加上命名空间的名字，而@import引入的直接使用即可

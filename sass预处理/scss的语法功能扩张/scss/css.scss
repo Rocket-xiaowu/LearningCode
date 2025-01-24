@@ -1,0 +1,26 @@
+// 嵌套，父级选择器同less
+.container {
+  color: red;
+
+  // 属性的嵌套，相同的前缀可以提出
+  font: {
+    size: 14px;
+    family: 隶书;
+    weight: bold;
+  }
+}
+
+// 使用占位符提取调用公共样式
+.btn%common {
+  color: blue;
+}
+
+.btn-success {
+  @extend %common;
+  size: 14px;
+}
+
+.btn-default {
+  @extend %common;
+  size: 20px;
+}

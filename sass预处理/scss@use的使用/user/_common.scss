@@ -1,0 +1,20 @@
+$font-size: 14px !default;
+
+// 可以声明私有变量，只能自己使用，其他文件引入时不能使用
+// 在变量前加上一个 - 即可
+$-color: red;
+
+* {
+  margin: 0;
+  padding: 0;
+  font-size: $font-size;
+  color: #333;
+}
+
+@function f1($col, $total) {
+  @return percentage($col/$total);
+}
+
+@mixin bgColor($bg-color: #f2f2f2) {
+  background-color: $bg-color;
+}
