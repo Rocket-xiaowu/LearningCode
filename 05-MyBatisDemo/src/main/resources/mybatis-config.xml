@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <typeAliases>
+        <package name="com.pojo"/>
+    </typeAliases>
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+                <property name="url" value="jdbc:mysql:///my"/>
+                <property name="username" value="root"/>
+                <property name="password" value="www258012"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+<!--        加载SQL映射文件-->
+<!--        <mapper resource="com/Mapper/AccountMapper.xml"/>-->
+<!--        名字相同，可以使用包扫描的方式，一次性引入，减少代码-->
+        <package name="com.Mapper"/>
+    </mappers>
+</configuration>
