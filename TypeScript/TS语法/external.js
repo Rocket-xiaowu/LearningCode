@@ -1,0 +1,1 @@
+export const fadd=(a,b)=>a+b
