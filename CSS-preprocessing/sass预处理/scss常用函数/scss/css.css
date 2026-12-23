@@ -1,0 +1,35 @@
+@charset "UTF-8";
+.p1 {
+  background-color: red;
+}
+
+.p2 {
+  background-color: #ff9999;
+}
+
+.p3 {
+  background-color: #660000;
+}
+
+.p4 {
+  background-color: red;
+}
+
+.p5 {
+  background-color: rgba(255, 0, 0, 0.9);
+}
+
+p {
+  background-color: #fff;
+  z-index: 4;
+}
+p::after {
+  content: "这个可以添加引号";
+}
+
+p {
+  z-index: 15;
+  z-index: 6;
+  z-index: 9;
+  opacity: 0.3179230774;
+}/*# sourceMappingURL=css.css.map */

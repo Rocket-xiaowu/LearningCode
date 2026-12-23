@@ -1,0 +1,96 @@
+.p3, .p2, .p1, .p0 {
+  width: 0;
+  height: 0;
+  display: inline-block;
+}
+
+.p0 {
+  border-width: 30px;
+  border-top-width: 0;
+  border-color: transparent transparent black transparent;
+  border-style: solid;
+}
+
+.p1 {
+  border-width: 30px;
+  border-bottom-width: 0;
+  border-color: black transparent transparent transparent;
+  border-style: solid;
+}
+
+.p2 {
+  border-width: 30px;
+  border-right-width: 0;
+  border-color: transparent transparent transparent black;
+  border-style: solid;
+}
+
+.p3 {
+  border-width: 30px;
+  border-left-width: 0;
+  border-color: transparent black transparent transparent;
+  border-style: solid;
+}
+
+.p1 {
+  width: 10px;
+  height: 30px;
+  background-color: red;
+}
+
+.p2 {
+  width: 20px;
+  height: 30px;
+  background-color: red;
+}
+
+.p3 {
+  width: 30px;
+  height: 30px;
+  background-color: red;
+}
+
+.p1 {
+  width: 10px;
+  height: 30px;
+  background-color: red;
+}
+
+.p2 {
+  width: 20px;
+  height: 30px;
+  background-color: red;
+}
+
+.p3 {
+  width: 30px;
+  height: 30px;
+  background-color: red;
+}
+
+p {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  margin: 0;
+}
+
+.p0 {
+  background-color: red;
+}
+
+.p1 {
+  background-color: green;
+}
+
+.p2 {
+  background-color: blue;
+}
+
+.p3 {
+  background-color: purple;
+}
+
+.p4 {
+  background-color: skyblue;
+}/*# sourceMappingURL=css.css.map */

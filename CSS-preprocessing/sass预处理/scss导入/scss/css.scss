@@ -1,0 +1,8 @@
+@import "_test"; //会解析内容
+
+// @import url(test);//不会解析
+// @import "http地址"
+* {
+  background-color: $color;
+  font-size: $fs;
+}

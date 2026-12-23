@@ -1,0 +1,20 @@
+$color: #f00;
+$color: #000;
+
+body {
+  background-color: $color;
+}
+
+//作用域
+// 全局变量和局部变量，局部变量在选择器中声明，可以使用!global变为全局
+.box1 {
+  $size: 14px !global;
+}
+
+.box2 {
+  font-size: $size;
+}
+
+// 变量默认值
+// 使用!default表示默认值
+$color: #fff !default;

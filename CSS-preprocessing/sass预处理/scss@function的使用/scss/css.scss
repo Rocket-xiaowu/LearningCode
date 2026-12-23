@@ -1,0 +1,17 @@
+@function row-cols-width($column) {
+  @return percentage($number: $column/12)
+}
+
+@for $i from 1 through 12 {
+  .row-cols-#{$i}>* {
+    width: row-cols-width($i);
+  }
+}
+
+@function background-linear-gradients($direction, $gradients...) {
+  @return linear-gradients($direction, $gradients);
+}
+
+body {
+  background-image: background-linear-gradients(to right, red green blue purple);
+}

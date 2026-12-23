@@ -1,0 +1,15 @@
+// @at-root跳出嵌套
+// 只能跳出选择器，不能跳出媒体查询和supports
+// 想要跳出可以使用@at-root (without:media/supports)
+// 默认是跳出css的选择器
+.parent {
+  font-size: 14px;
+
+  .child {
+    font-size: 24px;
+
+    @at-root .son {
+      font-size: 34px;
+    }
+  }
+}

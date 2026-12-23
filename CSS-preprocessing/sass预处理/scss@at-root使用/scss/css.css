@@ -1,0 +1,9 @@
+.parent {
+  font-size: 14px;
+}
+.parent .child {
+  font-size: 24px;
+}
+.son {
+  font-size: 34px;
+}/*# sourceMappingURL=css.css.map */

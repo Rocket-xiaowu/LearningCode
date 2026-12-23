@@ -1,0 +1,11 @@
+// 导入并编译
+// @import "nav.less";
+
+// 导入但不编译，比如导入bootstrap.less时并不希望它被编译
+// @import (reference) "nav";
+
+// 同名文件只导入一次
+// @import (once) "nav";
+
+// 同名文件可以多次导入
+@import (multiple) "nav";

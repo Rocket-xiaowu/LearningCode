@@ -1,0 +1,12 @@
+@forward "./scss/about";
+// 选择性转发
+// @forward "./scss/common" show $font-size;
+// @forward "./scss/about" hide $font-size;
+// @forward "./scss/common";
+/* 若出现相同名字的变量，则会报错，即使是在不同的模块
+因为转发会将所有的变量认为是自己的
+解决方法：给不同模块加前缀 */
+// @forward "./scss/common" as com-*; //这样后面使用变量时，都加上前缀即可
+// @forward "./scss/common" as com-* hide c-bgColor; //隐藏时也要加上前缀
+// 配置变量 
+@forward "./scss/common" as com-* hide com-bgColor with ($font-size: 14px !default);

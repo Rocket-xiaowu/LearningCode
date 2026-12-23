@@ -1,0 +1,40 @@
+// 使用关键字extend继承
+// 将括号内的属性继承给外面的属性
+// 有两种写法
+.animation {
+  transition: all .3s ease-in;
+
+  .hide {
+    transform: scale(0);
+  }
+}
+
+// 1.
+// #main:extend(.animation) {}
+
+// 2.
+#main {
+  &:extend(.animation);
+}
+
+// 1.
+// #con:extend(.animation .hide) {}
+
+// 2.
+#con {
+  &:extend(.animation .hide);
+}
+
+// All 全局搜索替换
+#main {
+  width: 200px;
+}
+
+#main {
+  &:after {
+    content: 'This is good';
+  }
+}
+
+// all main的所有属性都继承
+#wrap:extend(#main all) {}
