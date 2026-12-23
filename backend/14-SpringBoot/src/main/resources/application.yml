@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+
+logging:
+  level:
+    root: warn
+#    默认是 info
+
+topic: springboot
+
+likes: [ java, springboot, "spring cloud" ]
+
+account:
+  id: 1
+  username: zs
+  money: 1000
+
+#设置默认环境
+spring:
+    profiles:
+      active:  @env.status@
+    datasource:
+      driver-class-name: com.mysql.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/my?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+      username: root
+      password: www258012
+      type: com.alibaba.druid.pool.DruidDataSource
+
+---
+
+#多环境开发,用---来分割
+age: 1
+spring:
+  config:
+    activate:
+      on-profile:  dev
+
+---
+
+age: 2
+spring:
+  config:
+    activate:
+      on-profile:  prod
+
+---
+
+age: 3
+spring:
+  config:
+    activate:
+      on-profile:  test
