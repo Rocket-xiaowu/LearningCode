@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- URL 由协议，域名，资源路径组成 -->
+  <!-- 例如：http://hmajax.itheima.net/api/province -->
+  <!-- http是协议，即浏览器和服务器之间资源传递的格式。 -->
+  <!-- hmajax.itheima.net是域名，即 在哪个服务器上获取资源 -->
+  <!-- api/province是资源路径 -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    axios({
+      // 省份数据的服务器地址
+      url: 'http://hmajax.itheima.net/api/news'
+    }).then(result => {
+      console.log(result)
+    })
+  </script>
+</body>
+
+</html>

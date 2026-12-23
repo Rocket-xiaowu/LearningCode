@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p></p>
+  <script>
+    function myaxios(config) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest()
+        if (config.params) {
+          const paramsobj = new URLSearchParams(config.params)
+          console.log(paramsobj)
+          const querystring = paramsobj.toString()
+          config.url += `?${querystring}`
+        }
+        xhr.open(config.method || 'get', config.url)
+        xhr.addEventListener('loadend', () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(JSON.parse(xhr.response))
+          } else {
+            reject(new Error(xhr.response))
+          }
+        })
+        if (config.data) {
+          // 携带请求体
+          xhr.setRequestHeader('Content-Type', 'application/json')
+          xhr.send(JSON.stringify(config.data))
+        } else { xhr.send() }
+      })
+    }
+
+
+    // 调用
+    myaxios({
+      url: 'http://hmajax.itheima.net/api/city',
+      params: {
+        pname: '贵州省'
+      }
+    }).then(result => {
+      document.querySelector('p').innerHTML = result.list.join('<br>')
+    }).catch(error => {
+      document.querySelector('p').innerHTML = error.message
+    })
+  </script>
+</body>
+
+</html>
